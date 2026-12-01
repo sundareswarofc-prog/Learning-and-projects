@@ -7,33 +7,33 @@ from openai import OpenAI
 
 client = OpenAI()
 
-messages = []
+# messages = []
 
-def chat(question):
+# def chat(question):
 
-    messages.append({
-        "role": "user",
-        "content": question
-    })
+#     messages.append({
+#         "role": "user",
+#         "content": question
+#     })
 
-    response = client.responses.create(
-        model="gpt-6-luna",
-        instructions="You are a helpful assistant.",
-        input=messages
-    )
+#     response = client.responses.create(
+#         model="gpt-6-luna",
+#         instructions="You are a helpful assistant.",
+#         input=messages
+#     )
 
-    answer = response.output_text
+#     answer = response.output_text
 
-    messages.append({
-        "role": "assistant",
-        "content": answer
-    })
+#     messages.append({
+#         "role": "assistant",
+#         "content": answer
+#     })
 
-    return answer
+#     return answer
 
 
-print(chat("My name is Arun"))
-print(chat("What is my name?"))
+# print(chat("My name is Arun"))
+# print(chat("What is my name?"))
 
 
 ############# the above example is manually storing the History ############
@@ -57,8 +57,10 @@ def conversation_history(input):
        return response.output_text
 
 
-print(conversation_history("My name is Mark"))
-print(conversation_history("What is my name?"))
+# print(conversation_history("My name is Mark"))
+# print(conversation_history("What is my name?"))
+print(conversation_history("did you remmeber me"))
+
 
 ### here we are using the same conversation ID, so it remembers the history 
 
