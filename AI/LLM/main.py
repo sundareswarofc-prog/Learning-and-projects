@@ -4,6 +4,7 @@ from pydantic import BaseModel
 from openai import OpenAI
 
 load_dotenv()
+
 class requestBody(BaseModel):
     question:str
 

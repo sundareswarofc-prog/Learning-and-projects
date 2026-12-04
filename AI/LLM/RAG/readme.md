@@ -7,11 +7,11 @@
     Imagine you have a document containing information about your company's leave policy.
 
     A user asks:
-    How many days of annual leave do employees get?
+        How many days of annual leave do employees get?
 
-    A normal LLM might not know your company's policy.
+        A normal LLM might not know your company's policy.
 
-    But with RAG, your application can search your company documents, retrieve the relevant information, and give it to the LLM.
+        But with RAG, your application can search your company documents, retrieve the relevant information, and give it to the LLM.
 
 
 Normal LLM	                                                                      RAG

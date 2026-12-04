@@ -1,0 +1,686 @@
+
+
+1. What is Ecmascript in Javascript
+ https://www.w3schools.com/js/js_es6.asp
+ https://www.programiz.com/javascript/ES6#:~:text=JavaScript%20ES6%20(also%20known%20as,JavaScript%20programming%20language%20should%20work.
+ -ECMAScript 2015 was the second major revision to JavaScript.
+ - JavaScript ES6 (also known as ECMAScript 2015 or ECMAScript 6) is the newer version of JavaScript that was introduced in 2015.
+
+ New Features in ES6
+  *  The let keyword
+  *  The const keyword
+  *  Arrow Functions
+  *  For/of
+  *  Map Objects
+  *  Set Objects
+  *  Classes
+  *  Promises
+  *  Symbol
+  *  Default Parameters
+  *  Function Rest Parameter
+  *  String.includes()
+  *  String.startsWith()
+  *  String.endsWith()
+  *  Array.from()
+  *  Array keys()
+  *  Array find()
+  *  Array findIndex()
+  *  New Math Methods
+  *  New Number Properties
+  *  New Number Methods
+  *  New Global Methods
+  *  Object entries
+  *  JavaScript Modules
+
+
+2. What is difference between let, const and var
+ JavaScript let
+  https://www.w3schools.com/js/js_let.asp
+  - The let keyword allows you to declare a variable with block scope.
+  - Variables defined with let cannot be Redeclared.
+    // SyntaxError: 'x' has already been declared
+  - Variables defined with let must be Declared before use.
+
+  - Variables defined with let have Block Scope.
+
+  JavaScript Const
+    https://www.w3schools.com/js/js_const.asp
+  - Variables defined with const cannot be Redeclared.
+
+  - Variables defined with const cannot be Reassigned.
+
+  - Variables defined with const have Block Scope.
+  - JavaScript const variables must be assigned a value when they are declared:
+
+    Because of this you can NOT:
+
+    - Reassign a constant value
+    - Reassign a constant array
+    - Reassign a constant object
+
+    But you CAN:
+
+    - Change the elements of constant array
+    - Change the properties of constant object
+
+ JS variables 
+   https://www.w3schools.com/js/js_variables .asp
+    4 Ways to Declare a JavaScript Variable:
+    * Using var
+    * Using let
+    * Using const
+    * Using nothing
+ 
+ 3. What is spread operator, Rest operator , default parameter 
+   
+   spread operator    
+   
+   https://www.w3schools.com/react/react_es6_spread.asp
+   -The JavaScript spread operator (...) allows us to quickly copy all or part of an existing array or object into another array or object.
+   - The spread operator is often used in combination with destructuring with rest.
+
+   rest operator
+   https://www.geeksforgeeks.org/javascript-rest-operator/
+   https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters
+    - A function definition can have only one ...restParam.
+    - The rest parameter must be the last parameter in the function definition.
+
+
+    Default parameters
+    https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters
+
+4. What is deep copy and shallow copy in Javascript
+ https://www.freecodecamp.org/news/copying-stuff-in-javascript-how-to-differentiate-between-deep-and-shallow-copies-b6d8c1ef09cd/
+
+ https://www.geeksforgeeks.org/what-is-shallow-copy-and-deep-copy-in-javascript/
+
+ https://www.javascripttutorial.net/object/3-ways-to-copy-objects-in-javascript/#:~:text=A%20deep%20copying%20means%20that,connected%20to%20the%20original%20variable.
+  - better way to deepcopy in javascript
+
+  - 3methods to copy object
+    * Use the spread (...) syntax
+    * Use the Object.assign() method
+    * Use the JSON.stringify() and JSON.parse() methods
+ 
+ shallow copy
+  const a = {
+        en: 'Hello',
+        de: 'Hallo',
+        es: 'Hola',
+        pt: 'Olà'
+    }
+    let b = a
+    b.pt = 'Oi'
+    console.log(b.pt) // Oi
+    console.log(a.pt) // Oi
+  
+  Use spread
+    Let’s have a look at how we can make copies of objects and arrays.
+      - let b = {...a}
+          b.de = 'Ciao'
+          console.log(b.de) // Ciao
+          console.log(a.de) // Tschüss
+     
+    Object.assign
+    array map, filter , reduce and slice 
+    
+    * clone object
+      const obj = { a: 1 };
+      const copy = Object.assign({}, obj);
+      console.log(copy); // { a: 1 }
+
+    ex:
+    const target = { a: 1, b: 2 };
+    const source = { b: 4, c: 5 };
+    const returnedTarget = Object.assign(target, source);
+    console.log(target);
+    // expected output: Object { a: 1, b: 4, c: 5 }
+    console.log(returnedTarget);
+    // expected output: Object { a: 1, b: 4, c: 5 }
+
+
+    all above are  shallow copy.
+  Deep Copy:
+    var employee = {
+        eid: "E102",
+        ename: "Jack",
+        eaddress: "New York",
+        salary: 50000
+    }
+    console.log("=========Deep Copy========");
+     
+    var newEmployee = JSON.parse(JSON.stringify(employee));
+
+    // USE LODASH
+    var deepCopy = lodash.cloneDeep(employee);
+
+    - Explanation: Here the new object is created using the JSON.parse() and JSON.stringify() methods of JavaScript. JSON.stringify() takes a JavaScript object as argument and then transforms it into a JSON string. This JSON string is passed to the JSON.parse() method which then transforms it into a JavaScript object. This method is useful when the 
+      object is small and has 
+      serializable properties. 
+    But if the object is very large and contains certain non-serializable properties then there is a risk of data loss. Specially if an object contains methods then JSON.stringify() will fail as methods are non-serializable. There are better ways to deep clone of which one is Lodash which allows cloning methods as well.
+
+    - Lodash To Deep Copy: Lodash is a JavaScript library that provides multiple utility functions and one of the most commonly used function of the Lodash library is the cloneDeep() method. This method helps in deep cloning of an object and also clones the non serializable properties which were a limitation in the JSON.stringify() approach.
+    
+
+5. What is promise , callback function , async await in in Javascript
+   - https://www.w3schools.com/js/js_callback.asp
+    * Callback --> A callback is a function passed as an argument to another function.
+
+6. What is difference between promise and callback in Javascript
+
+7. What is event bubbling and event capturing in Javascript
+  https://www.javatpoint.com/event-bubbling-and-capturing-in-javascript
+  https://www.tutorialspoint.com/what-is-event-capturing-in-javascript
+
+  * Event capturing is one of two ways to do event propagation in the HTML DOM. In event capturing, an event propagates from the outermost element to the target element. It is the opposite of event bubbling, where events propagate outwards from the target to the outer elements.If we do not mention any third parameter in addEventListener(), then by default event bubbling will happen.
+
+  * event bubbling
+   https://www.geeksforgeeks.org/event-bubbling-in-javascript/#:~:text=Event%20bubbling%20is%20a%20method,containing%20elements%20in%20the%20hierarchy.
+   - When an event happens on an element, it first runs the handlers on it, then on its parent, then all the way up on other ancestors.
+
+      <div id="grandparent">GrandParent
+        <div id="parent">Parent
+            <div id="child">Child</div>
+        </div>
+      </div>
+    - Added the 3 event listener for the 3 ids and set capture false
+    - If click child --> child call 1st next --> parent --> grandparent
+    - propagation is moving from inside to outside in the DOM or we can say events are getting bubble up. 
+
+   * event capturing
+    https://www.geeksforgeeks.org/what-is-event-bubbling-and-event-capturing-in-javascript/
+    -  // Changing value of capture parameter as 'true'
+        grandParent.addEventListener("click", (e) => {
+            console.log("GrandParent");
+        }, { capture: true });
+        parent.addEventListener("click", (e) => {
+            console.log("Parent");
+        }, { capture: true });
+        child.addEventListener("click", (e) => {
+            console.log("Child");
+        }, { capture: true });
+    - propagation of event listeners first goes from outside to inside and then from inside to outside in the DOM. 
+        - If click child --> grandparent call 1st next --> parent --> child
+
+  * How to stop event bubbling and event capturing?
+    - parent.addEventListener("click", (e) => {
+        e.stopPropagation();  //syntax to stop event bubbling
+        console.log("Parent bubbling");
+      });
+    - If click child --> child call 1st next --> parent --> stop
+    - If we clicked on child div, the propagation is stopped on parent div and does not move to grandparent div. Hence, the event bubbling is prevented. 
+
+8. What is higher order function in Javascript
+  https://dev.to/spukas/higher-order-functions-in-javascript-1f4n
+
+  https://www.freecodecamp.org/news/a-quick-intro-to-higher-order-functions-in-javascript-1a014f89c6b/
+
+  * A function that accepts and/or returns another function is called a higher-order function.
+  * With functions in JavaScript, you can
+    Store them as variables
+    Use them in arrays
+    Assign them as object properties (methods)
+    Pass them as arguments
+    Return them from other functions
+    
+  * The most common used array HoF are:
+    forEach()
+    map()
+    filter()
+    reduce()
+
+  *  HOFs is greater reusability. Without them, JavaScript’s premire Array methods — map, filter, and reduce — wouldn’t exist!
+
+9. Explain different-2 types of function in Javascript
+    https://dev.to/jaamaal95/different-type-of-function-in-javascript-364l
+
+    3 ways of writing a function in JavaScript:
+    * Function Declaration -Named function
+
+     - traditional way to define a function. 
+    * Function Expression - Anonymous function
+
+     -  Function Expression: Function Expression is another way to define a function in JavaScript. Here we define a function using a variable and store the returned value in that variable.
+    * Arrow Function
+
+10. What is arrow function in Javascript
+  https://www.programiz.com/javascript/arrow-function#:~:text=Arrow%20function%20is%20one%20of,%7B%20return%20x%20*%20y%3B%20%7D
+  https://www.w3schools.com/js/js_arrow_function.asp
+  - Arrow function is one of the features introduced in the ES6
+  - let myFunction = (arg1, arg2, ...argN) => {
+        statement(s)
+    }
+  - Arrow Function as an Expression
+    * let age = 5;
+      let welcome = (age < 18) ?
+        () => console.log('Baby') :
+        () => console.log('Adult');
+
+        welcome(); // Baby
+
+  - this with Arrow Function
+
+11. Why we use call, apply bind method in Javascript
+  - https://www.freecodecamp.org/news/understand-call-apply-and-bind-in-javascript-with-examples/
+  - https://betterprogramming.pub/when-to-use-bind-call-and-apply-in-javascript-1ae9d7fa66d5#:~:text=In%20JavaScript%2C%20you%20can%20use,function%20on%20the%20object%20immediately.
+
+  Call() Method in JavaScript
+    The call() method invokes a function with a specified context. In other words, you can tie a function into an object as if it belonged to the object.
+
+    Bind() Method in JavaScript
+
+    - The bind() method is reminiscent of call() and apply(). But instead of executing a function immediately, bind() returns a function that can be executed later on.
+
+12. How many way to create object in Javascript
+    https://www.programiz.com/javascript/examples/create-object
+    https://www.geeksforgeeks.org/creating-objects-in-javascript-4-different-ways/
+ You can create an object in three different ways:
+
+  * Using object literal - normal using {} with key pair value
+  * By creating instance of Object directly
+    - const objectName = new Object();
+  * By using constructor function
+    - function Person() {
+            this.name = 'John',
+            this.age = 20,
+            this.hobbies = ['reading', 'games', 'coding'],
+            this.greet = function() {
+              console.log('Hello everyone.');
+            },
+            this.score = {
+              maths: 90,
+              science: 80
+            }
+        }
+        const person = new Person();
+    - Person is a object
+
+  * Creating object with Object.create() method:
+    const coder = {
+            isStudying : false,
+            printIntroduction : function(){
+                console.log(`My name is ${this.name}. Am I studying?: ${this.isStudying}`);
+            }
+        };
+        const me = Object.create(coder);
+        me.name = 'Mukul';
+        me.isStudying = true;
+    me.printIntroduction();
+
+13. What is prototype inheritance in Javascript
+  https://www.geeksforgeeks.org/explain-prototype-inheritance-in-javascript/
+  
+   - JavaScript doesn’t use classical inheritance instead it uses the phenomenon called Prototype Inheritance.
+   -  JavaScript doesn’t use classical inheritance instead it uses the phenomenon called Prototype Inheritance.20and%20so%20on).
+   - In Prototype Inheritance, an object uses the properties or methods of another object via the prototype linkage.
+    - The Prototypal Inheritance is a feature in javascript used to add methods and properties in objects. It is a method by which an object can inherit the properties and methods of another object. Traditionally, in order to get and set the [[Prototype]] of an object, we use Object. getPrototypeOf and Object
+
+   * Object.setPrototypeOf() method  
+   <script>
+        let rabbit = {
+            rabbitJumps: true,
+        };
+        let animal = {
+            animalEats: true,
+        };
+        Object.setPrototypeOf(rabbit, animal);
+        console.log(rabbit.animalEats);
+        console.log(rabbit.rabbitJumps);
+    </script>
+
+    * In this approach we will use __proto__,
+    <script>
+        let animal = {
+            animalEats: true,
+        };
+    
+        let rabbit = {
+            rabbitJumps: true,
+        };
+    
+        // Sets rabbit.[[Prototype]] = animal
+        rabbit.__proto__ = animal;
+        console.log(rabbit.animalEats);
+        console.log(rabbit.rabbitJumps);
+    </script>
+
+14. What is typescript
+
+15. What are the array method , string method
+    https://www.w3schools.com/js/js_string_methods.asp#:~:text=There%20are%203%20methods%20for%20extracting%20string%20characters%3A,Property%20access%20%5B%20%5D
+    https://www.w3schools.com/js/js_array_methods.asp
+    https://www.w3schools.com/js/js_array_sort.asp
+ * toString() - converts an array to a string of (comma separated) array values.  
+ * join() - method also joins all array elements into a string. It behaves just like toString(), but in addition you can specify the separator:
+ * pop() - method removes the last element from an array
+ * push() - method adds a new element to an array (at the end)
+ * shift() - method removes the first array element and "shifts" all other elements to a lower index.
+ * unshift() - method adds a new element to an array (at the beginning), and "unshifts" older elements:
+ * Array elements are accessed using their index number:
+ * length property provides an easy way to append a new element to an array
+    -const fruits = ["Banana", "Orange", "Appl- e", "Mango"];
+    fruits[fruits.length] = "Kiwi";
+ * delete() Array elements can be deleted using the JavaScript operator delete. Using delete leaves undefined holes in the array.
+    Use pop() or shift() instead.
+ * concat() method creates a new array by merging (concatenating) existing arrays
+    - const myGirls = ["Cecilie", "Lone"]
+      const myBoys = ["Emil", "Tobias", "Linus"];
+
+      const myChildren = myGirls.concat(myBoys);
+    - The concat() method does not change the existing arrays. It always returns a new array.
+
+ * splice() method adds new items to an array.  
+
+ *  slice() method slices out a piece of an array.
+    - The slice() method creates a new array.
+
+    - The slice() method does not remove any elements from the source array.
+ 
+ String method
+ * txt.length;
+   
+   Extracting String Parts
+    There are 3 methods for extracting a part of a string:
+ * slice(start, end)
+ * substring(start, end)
+ * substr(start, length)
+ * replace() - method is case sensitive. 
+ * toUpperCase()
+ * toLowerCase()
+ * concat() - joins two or more strings
+ * trim() - method removes whitespace from both sides of a string
+
+16. What is difference between java and javascript
+    https://www.geeksforgeeks.org/difference-between-java-and-javascript/
+    - JavaScript is a lightweight programming language(“scripting language”) and is used to make web pages interactive. It can insert dynamic text into HTML. JavaScript is also known as the browser’s language. JavaScript(JS) is not similar or related to Java. Both the languages have a C-like syntax and are widely used in client-side and server-side Web applications.
+    - JavaScript is an object-based scripting language.
+    - JavaScript code used to run only in the browser, but now it can run on the server via Node.js.
+    - JavaScript Objects are prototype-based.
+    - JavaScript file has the file extension “.js” and it is interpreted but not compiled, every browser has the Javascript interpreter to execute JS code.if compile time
+    - 	contained within a web page and integrates with its HTML content.
+    - Javascript has an event-based     approach to concurrency.
+    - Javascript doesn’t support multi-threading.
+    - Javascript is used for the frontend and backend both
+    - Javascript is used for the frontend and backend both
+    - Javascript requires any text editor or browser console to run the code
+
+18. What is throttling and debouncing in js 
+  https://medium.com/nerd-for-tech/debouncing-throttling-in-javascript-d36ace200cea#:~:text=Debouncing%20is%20a%20technique%20where,irrespective%20of%20continuous%20user%20actions.
+  https://www.telerik.com/blogs/debouncing-and-throttling-in-javascript
+  https://dev.to/iyashsoni/javascript-debounce-vs-throttle-392i
+ 
+ Debounce
+ * Debounce function limits the execution of a function call and waits for a certain amount of time before running it again.
+ * Debouncing is a technique where we can monitor the time delay of user action and once that delay reaches our predetermined threshold we can can make the function call.
+  
+  Throttle 
+  * Throttling is a technique, to limit the execution of an event handler function, even when this event triggers continuously due to user actions. (ex: browser resizing)
+ * Throttling is a technique where we make the function call in a predetermined time interval irrespective of continuous user actions.
+
+ * Even though both debouncing and throttling seems like similar, both have their own use-cases. It’s not recommended to use throttling logic in search bar and we we cannot use debouncing in shooting game scenario or browser resizing or onScroll events.
+
+19. What is Null and undefined in javascript
+
+  https://www.geeksforgeeks.org/undefined-vs-null-in-javascript/
+
+20. What are the falsy values in javascript
+  https://www.freecodecamp.org/news/falsy-values-in-javascript/#:~:text=A%20falsy%20value%20is%20something,)%2C%20and%20false%20of%20course.
+  https://developer.mozilla.org/en-US/docs/Glossary/Falsy
+  * undefined
+  * null
+  * NaN
+  * 0
+  * "" (empty string)
+  * false 
+
+21.  What is execution context, event loop, stack, call queue,microtask queue in Javascript
+  https://www.freecodecamp.org/news/synchronous-vs-asynchronous-in-javascript/
+  https://www.geeksforgeeks.org/what-is-the-difference-between-microtask-queue-and-callback-queue-in-asynchronous-javascript/
+  * The flow is almost the same as above, but it is crucial to notice how the items from the job queue prioritize the items from the task queue. Also note that it doesn't even matter if the setTimeout has zero delay. It is always about the job queue that comes before the callback queue.
+  *    So, the moral of the story is: When a Browser API occurs, park the callback functions in a queue.Keep executing code as usual in the stack. 
+  * The event loop checks if there is a callback function in the queue.If so, pull the callback function from the queue to the stack and execute.Continue the loop.
+
+22. What is setTimeOut and setInterval in Javascript
+  https://www.geeksforgeeks.org/java-script-settimeout-setinterval-method/
+  https://javascript.info/settimeout-setinterval#:~:text=setTimeout%20allows%20us%20to%20run,repeating%20continuously%20at%20that%20interval.
+
+23. What is object.seal and object.freeze in Javascript
+  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/seal
+  https://www.geeksforgeeks.org/what-is-the-difference-between-freeze-and-seal-in-javascript/
+  
+  * Object.seal() allows changes to the existing properties of an object. It prevents from deletion of existing properties but cannot prevent them from external changes.
+    - cannot delete and can modify in object values.
+
+  * Object.freeze() does not allow so. It makes an object immune to everything even little changes cannot be made. 
+    - cannot delete and modify
+
+24. What is difference between map and set in Javascript
+  https://javascript.info/map-set
+  MAP
+  * Map is a collection of keyed data items, just like an Object. But the main difference is that Map allows keys of any type.  
+  - new Map([
+    ['name', 'freeCodeCamp'],
+    ['type', 'blog'],
+    ['writer', 'Tapas Adhikary'],
+  ]);
+  * Methods and properties are:
+    new Map() – creates the map.
+    map.set(key, value) – stores the value by the key.
+    map.get(key) – returns the value by the key, undefined if key doesn’t exist in map.
+    map.has(key) – returns true if the key exists, false otherwise.
+    map.delete(key) – removes the value by the key.
+    map.clear() – removes everything from the map.
+    map.size – returns the current element count.
+
+  SET
+  * A Set is a special type collection – “set of values” (without keys), where each value may occur only once.
+
+  Its main methods are:
+
+  new Set(iterable) – creates the set, and if an iterable object is provided (usually an array), copies values from it into the set.
+  set.add(value) – adds a value, returns the set itself.
+  set.delete(value) – removes the value, returns true if value existed at the moment of the call, otherwise false.
+  set.has(value) – returns true if the value exists in the set, otherwise false.
+  set.clear() – removes everything from the set.
+  set.size – is the elements count.
+  The main feature is that repeated calls of set.add(value) with the same value don’t do anything. That’s the reason why each value appears in a Set only once.
+
+25. What is Weakmap and Weakset in Javascript
+  https://javascript.info/weakmap-weakset#:~:text=WeakMap%20is%20Map%20%2Dlike%20collection,become%20inaccessible%20by%20other%20means.
+
+  https://blog.logrocket.com/weakmap-weakset-understanding-javascript-weak-references/
+
+  Weakmap
+  - he first difference between Map and WeakMap is that keys must be objects, not primitive values:
+    * WeakMap has only the following methods:
+      weakMap.get(key)
+      weakMap.set(key, value)
+      weakMap.delete(key)
+      weakMap.has(key)
+  WeakSet
+    - WeakSet behaves similarly:
+    - It is analogous to Set, but we may only add objects to WeakSet (not primitives).
+    - An object exists in the set while it is reachable from somewhere else.
+    - Like Set, it supports add, has and delete, but not size, keys() and no iterations.
+
+26. What is sessionStorage, localStorage , cookie, in js
+
+  https://www.geeksforgeeks.org/difference-between-local-storage-session-storage-and-cookies/
+
+  https://www.xenonstack.com/insights/local-vs-session-storage-vs-cookie#:~:text=For%20most%20cases%2C%20we%20use,is%20closed%20by%20the%20user.
+
+  * The difference between sessionStorage and localStorage is that localStorage data does not expire, whereas sessionStorage data is cleared when the page session ends.
+
+
+27. Write a program to sort an array in js
+  https://www.w3schools.com/jsref/jsref_sort.asp
+  https://www.geeksforgeeks.org/javascript-array-sort-method/
+  * Array.sort() 
+  * Array.reverse()
+  * Array.sort(function(a, b){return a-b}); - asending order
+
+28. What is use of json.stringify and json parse() method in Javascript
+  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse
+  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify
+  https://www.w3schools.com/js/js_json_stringify.asp
+  Storing Data
+  * When storing data, the data has to be a certain format, and regardless of where you choose to store it, text is always one of the legal formats.
+  * JSON makes it possible to store JavaScript objects as text.
+  * A common use of JSON is to exchange data to/from a web server.When sending data to a web server, the data has to be a string. Convert a JavaScript object into a string with JSON.stringify().Parse the data with JSON.parse(), and the data becomes a JavaScript object.
+
+
+
+ JSON.stringify()
+  -
+  JSON.parse()
+  - Use the JavaScript function JSON.parse() to convert text into a JavaScript object:
+  - JSON.parse(text, reviver)
+  - JSON.parse() does not allow trailing commas(last comma)
+  - JSON.parse() does not allow single quotes
+
+29. What are is map, filter , reducer in javascript
+ https://www.w3schools.com/jsref/jsref_reduce.asp#:~:text=The%20reduce()%20method%20executes,not%20change%20the%20original%20array
+ * The reduce() method executes a reducer function for array element.
+ * The reduce() method returns a single value: the function's accumulated result.
+ * The reduce() method does not execute the function for empty array elements.
+ * The reduce() method does not change the original array.
+
+ 30. What is generator function in Javascript
+  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function*
+
+31. How to stop event propagation in Javascript
+  https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation
+  https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Examples#example_5_event_propagation
+  -To stop an event from further propagation in the capturing and bubbling phases, you call the Event.stopPropation() method in the event handler.
+  - Note that the event.stopPropagation() method doesn’t stop any default behaviors of the element e.g., link click, checkbox checked. If you want to stop default behaviors, you can use the  Event.preventDefault() method
+
+32. What is closure in Javascript
+  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures#closure_scope_chain
+  https://www.w3schools.com/js/js_function_closures.asp
+  * A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment). In other words,
+   a closure gives you access to an outer function's scope from an inner function. 
+   In JavaScript, closures are created every time a function is created, at function creation time.
+
+  - function init() {
+    var name = 'Mozilla'; // name is a local variable created by init
+    function displayName() { // displayName() is the inner function, a closure
+      alert(name); // use variable declared in the parent function
+    }
+    displayName();
+  }
+  init();
+  * init() creates a local variable called name and a function called displayName(). The displayName() function is an inner function that is defined inside init() and is available only within the body of the init() function. Note that the displayName() function has no local variables of its own. However, since inner functions have access to the variables of outer functions, displayName() can access the variable name declared in the parent function, init().
+   - function makeAdder(x) {
+      return function(y) {
+        return x + y;
+      };
+    }
+
+    var add5 = makeAdder(5);
+    var add10 = makeAdder(10);
+
+    console.log(add5(2));  // 7
+    console.log(add10(2)); // 12
+
+  * Closure Scope Chain
+    Every closure has three scopes:
+
+    - Local Scope (Own scope)
+    - Outer Functions Scope
+    - Global Scope
+
+33. What is housing in Javascript
+  geeksforgeeks.org/javascript-hoisting/
+  https://www.w3schools.com/js/js_hoisting.asp
+  https://developer.mozilla.org/en-US/docs/Glossary/Hoisting
+  - In JavaScript, Hoisting is the default behavior of moving all the declarations at the top of the scope before code execution. 
+  * JavaScript Declarations are Hoisted
+  * Hoisting is JavaScript's default behavior of moving all declarations to the top of the current scope (to the top of the current script or the current function).
+  * Variables defined with let and const are hoisted to the top of the block, but not initialized.
+  * Using a let variable before it is declared will result in a ReferenceError. The variable is in a "temporal dead zone" from the start of the block until it is declared
+  * Using a const variable before it is declared, is a syntax errror, so the code will simply not run.
+  * // hoisting
+    function codeHoist(){
+        a = 10;
+        let b = 50;
+    }
+    codeHoist();
+    
+    console.log(a); // 10
+    console.log(b); // ReferenceError : b is not defined 
+  * Explanation: In the above code sample we created a function called codeHoist() and in there we have a variable which we didn’t declare using let/var/const and a let variable b. The undeclared variable is assigned the global scope by javascript hence we are able to print it outside the function, but in case of the variable b the scope is confined and it is not available outside and we get a ReferenceError.
+  
+  * Note: There’s a difference between ReferenceError and undefined error. An undefined error occurs when we have a variable that is either not defined or explicitly defined as type undefined. ReferenceError is thrown when trying to access a previously undeclared variable. 
+
+34. What is dead zone in Javascript
+  https://www.educative.io/answers/what-is-the-temporal-dead-zone-in-javascript
+  https://www.freecodecamp.org/news/what-is-the-temporal-dead-zone/
+
+  *  In JavaScript, the hoisting of variables declared with var is well known among JavaScript developers.
+
+  * Javascript’s ES2015 version introduced two new keywords to declare variables and constants: let and const.
+
+  * Unlike var, which can be accessed before it is declared, variables declared with let and constants declared using const cannot be accessed before their declaration.
+
+35. What is function currying in Javascript
+  https://blog.logrocket.com/understanding-javascript-currying/#:~:text=Currying%20is%20a%20function%20that,a)(b)(c).
+  https://www.geeksforgeeks.org/what-is-currying-function-in-javascript/
+
+  * Currying is a function that takes one argument at a time and returns a new function expecting the next argument. It is a transformation of functions that translates a function from callable as f(a, b, c) into callable as f(a)(b)(c).
+
+  
+  Why should I use currying?
+  There are several reasons why currying is ideal:
+
+  - Currying is a checking method to make sure that you get everything you need before you proceed
+  - It helps you to avoid passing the same variable again and again
+  - It divides your function into multiple smaller functions that can handle one responsibility. This makes your function pure and less prone to errors and side effects
+  - It is used in functional programming to create a higher-order function
+  - This could be personal preference, but I love that it makes my code readable
+
+  * const addCurry =(a) => {
+      return (b)=>{
+          return (c)=>{
+              return a+b+c
+          }
+      }
+    }
+    console.log(add(2, 3, 5)) // 10
+
+36. What is mutation observer in Javascript
+  https://www.javascripttutorial.net/javascript-dom/javascript-mutationobserver/
+  * The MutationObserver API allows you to monitor for changes being made to the DOM tree. When the DOM nodes change, you can invoke a callback function to react to the changes.
+
+37. What is memorization in javascript
+    https://medium.com/@saravanaeswari22/memorization-in-javascript-f312d66402b2#:~:text=Memorization%20is%20an%20optimization%20technique,memorizing%20or%20storing%20in%20memory.
+
+    When to use Memoization
+    - When a function is pure. A pure function always returns the same value when called. If a function is impure, it returns different values whenever executed. Caching such values may result in unexpected return values.
+
+    - Heavy computing functions. Whenever a program has expensive computation, caching the results will significantly increase your program performance. With Memoization, the function doesn’t have to recalculate its values, yet it returns the same results whenever called.
+
+    - Remote API calls. When making an API call repeatedly, using Memoization will save you from making repetitive calls to the server. You already know the result when you made the first call, and thus there is no need to make the same call to get the same results.
+
+    - A function that recalls itself with recurring input values, i.e., recursive functions.
+
+1. data types
+2. hoisting
+3. Temperal Dead Zone
+4. == , ===
+5, what is coercion in js
+6. dynamic typed language
+7. higher order function 
+8. first order function
+9. match and test
+10. includes
+11. DOM, BOM
+12. foreach map filter,
+13. callback, callback hell , promise , async await
+14. currying
+15. JS is case sensitive or not
+16. closure
+17. named and anonymous function in js
+18. how to write a html value dynamically in js
+19. blocking and non-blocking in js.
+20. let, var, const
+21. null and undefined

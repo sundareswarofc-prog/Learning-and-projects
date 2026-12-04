@@ -14,6 +14,7 @@ request = RerankRequest(
     query=query,
     passages=documents
 )
+
 print("request",request)
 
 results = ranker.rerank(request)

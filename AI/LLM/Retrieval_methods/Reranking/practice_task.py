@@ -1,4 +1,3 @@
-
 from sentence_transformers import SentenceTransformer
 from flashrank import Ranker, RerankRequest
 import chromadb
@@ -9,12 +8,11 @@ embedding_model = SentenceTransformer(
 )
 
 # 2. Initialize FlashRank
-ranker = Ranker()
-
+ranker = Ranker(model_name="ms-marco-MiniLM-L-12-v2", cache_dir="./flashrank_cache")
 # 3. Connect to ChromaDB
 client = chromadb.PersistentClient(path="./chroma_db")
 
-collection = client.get_collection(
+collection = client.get_or_create_collection(
     name="python_notes"
 )
 

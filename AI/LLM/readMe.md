@@ -1,3 +1,29 @@
+What is an LLM?
+   * It ia a Large language model which contains lot of data sets from text documents and trained from them.
+   * It takes Input and generate the relevant document from the data sets.
+   * It is called generative AI
+
+Different types of LLM's:
+     - General purpose model. (Reasoning)
+     - Code focused model. ()
+     - Multimodal model. (generates text,image and video)
+     - Small language model. (acquire something from the LLM and trained with our custom data's to perform any task)
+
+Limitations of LLM:
+     - Hallucination.
+     - Incorrects answers.
+     - Bias.
+     - outdated answers.
+     - Lack of guarnteed facts.
+     - Context limitation.
+     - over confidence.
+
+* LLM' are basically generative AI's (Input -> generate answers -> output)
+* To perform task's that was performed by AI agents.
+
+
+
+
 1. What is LLM integration?
     LLM stands for Large Language Model.
 

@@ -1,0 +1,69 @@
+PYTHON NOTES
+
+1. What is Python?
+
+Python is a high-level, general-purpose programming language. It is known for its simple, readable syntax, which makes it a popular choice for beginners and professionals alike. Python is used in web development, data science, automation, artificial intelligence, and many other fields.
+
+2. Variables and Data Types
+
+A variable stores a value. Python does not require you to declare the type of a variable. The type is decided automatically at runtime.
+
+Common data types:
+- int: whole numbers, for example 10
+- float: decimal numbers, for example 3.14
+- str: text, for example "hello"
+- bool: True or False
+- list: an ordered, changeable collection, for example [1, 2, 3]
+- tuple: an ordered, unchangeable collection, for example (1, 2, 3)
+- dict: key-value pairs, for example {"name": "Asha", "age": 25}
+- set: an unordered collection of unique values, for example {1, 2, 3}
+
+3. Control Flow
+
+Python uses indentation to define blocks of code. The if, elif, and else keywords are used for decision making.
+
+Loops repeat a block of code. A for loop iterates over a sequence such as a list or a range. A while loop keeps running as long as its condition is True. The break keyword exits a loop early, and continue skips to the next iteration.
+
+4. Functions
+
+A function is a reusable block of code defined with the def keyword. Functions can take parameters and return values using the return keyword. Default parameter values, keyword arguments, *args, and **kwargs make functions flexible.
+
+A lambda is a small anonymous function written in a single line, for example: lambda x: x * 2
+
+5. Object-Oriented Programming
+
+Python supports object-oriented programming. A class is a blueprint for creating objects. An object is an instance of a class.
+
+The __init__ method is the constructor and runs when a new object is created. The self keyword refers to the current object.
+
+The four main OOP ideas are:
+- Encapsulation: bundling data and methods together
+- Inheritance: a class can reuse and extend another class
+- Polymorphism: different classes can share the same method name
+- Abstraction: hiding complex details behind a simple interface
+
+6. File Handling
+
+The open() function is used to read and write files. It is best to use it with the with statement, which closes the file automatically, even if an error occurs.
+
+Common modes are "r" for reading, "w" for writing (overwrites the file), and "a" for appending to the end of a file.
+
+7. Exception Handling
+
+Errors can be handled using try, except, else, and finally blocks. The try block contains code that might fail. The except block runs if an error occurs. The finally block always runs, whether or not an error happened. You can raise your own errors with the raise keyword.
+
+8. Modules and Packages
+
+A module is a Python file that contains functions, classes, or variables. You can use it in another file with the import statement. A package is a folder of modules. Packages are installed with pip, for example: pip install requests
+
+Popular libraries include NumPy and Pandas for data work, Requests for HTTP calls, FastAPI and Flask for web applications, and LangChain for building LLM applications.
+
+9. Virtual Environments
+
+A virtual environment keeps the dependencies of one project separate from another. Create one with: python -m venv venv
+
+Activate it before installing packages so that each project has its own set of libraries.
+
+10. List Comprehensions
+
+A list comprehension is a short way to create a list. For example, [x * x for x in range(5)] produces [0, 1, 4, 9, 16]. You can add a condition at the end to filter items, such as [x for x in range(10) if x % 2 == 0].
