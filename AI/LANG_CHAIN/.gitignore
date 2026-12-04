@@ -1,0 +1,61 @@
+# ---------- Virtual environments ----------
+venv/
+.venv/
+env/
+ENV/
+
+# ---------- Python bytecode / caches ----------
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---------- Build / packaging ----------
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ---------- Secrets ----------
+.env
+.env.*
+*.pem
+
+# ---------- Vector DB / generated data ----------
+chroma_db/
+metadata_db/
+chroma.sqlite3
+*.bin
+
+# ---------- Node (your student-management/frontend) ----------
+node_modules/
+
+# ---------- Editors / OS ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---------- Chroma / vector DB (generated, rebuildable) ----------
+chroma_db/
+metadata_db/
+chroma/
+.chroma/
+*.sqlite3
+*.sqlite3-journal
+data_level0.bin
+header.bin
+length.bin
+link_lists.bin
+*.bin
+
+
+Lib/
+Scripts/
+Include/
+share/
+pyvenv.cfg
+site-packages/

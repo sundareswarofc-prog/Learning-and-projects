@@ -1,6 +1,48 @@
 # Ignore all node_modules folders
 node_modules/
 
-# Environment files
+
+# ---------- Virtual environments ----------
+venv/
+.venv/
+env/
+ENV/
+
+# ---------- Python bytecode / caches ----------
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---------- Build / packaging ----------
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ---------- Secrets ----------
 .env
 .env.*
+*.pem
+!.env.example
+
+
+# ---------- Vector DB / generated data ----------
+chroma_db/
+metadata_db/
+chroma.sqlite3
+*.bin
+
+# ---------- Node (your student-management/frontend) ----------
+node_modules/
+
+# ---------- Editors / OS ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+

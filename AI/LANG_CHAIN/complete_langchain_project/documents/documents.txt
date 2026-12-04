@@ -1,0 +1,16 @@
+Python is a high-level programming language.
+
+Python supports object-oriented programming,
+functional programming, and procedural programming.
+
+FastAPI is a modern Python web framework.
+It is used to build REST APIs.
+
+FastAPI supports automatic API documentation
+using Swagger UI and ReDoc.
+
+Python dictionaries store data in key-value pairs.
+
+A Python list is an ordered and mutable collection.
+
+A Python tuple is ordered and immutable.
