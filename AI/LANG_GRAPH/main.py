@@ -29,7 +29,7 @@ print(response)
 # The reason we commonly use TypedDict is that LangGraph state is primarily used to manage data flowing between nodes, not necessarily to validate incoming user data.
 
 # TypedDict - no run time error , but it affects on some other area
-#   eg: s["name"].lower() (if it actually holds the number)
+#   eg: s["name"].lower() (error, if it actually holds the number)
 # pydantic - run time error
 
 

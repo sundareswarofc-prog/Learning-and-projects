@@ -1,0 +1,1393 @@
+================================================================================
+                    PYTHON CONCEPTS: A COMPLETE GUIDE
+================================================================================
+
+HOW TO USE THIS DOCUMENT
+------------------------
+Each section explains one concept, then shows a short example. Lines starting
+with ">>>" or "# output:" show what the code prints. Read in order if you are
+a beginner; jump to a section if you need a refresher.
+
+TABLE OF CONTENTS
+  1.  Introduction and Running Python
+  2.  Syntax Basics (comments, indentation, naming, keywords)
+  3.  Variables and Dynamic Typing
+  4.  Basic Data Types
+  5.  Operators
+  6.  Strings in Depth
+  7.  Input and Output
+  8.  Type Conversion
+  9.  Control Flow (if, loops, match)
+  10. Lists
+  11. Tuples (and Unpacking)
+  12. Sets
+  13. Dictionaries
+  14. Comprehensions
+  15. Functions
+  16. Scope and Closures
+  17. Lambda, map, filter, reduce, zip, enumerate
+  18. Iterators and Generators
+  19. Decorators
+  20. Modules and Packages
+  21. File Handling
+  22. Exception Handling
+  23. Object-Oriented Programming
+  24. Special (Dunder) Methods
+  25. Dataclasses, Enums, Abstract Classes
+  26. Context Managers
+  27. Type Hints
+  28. Regular Expressions
+  29. Standard Library Highlights
+  30. Concurrency (threads, processes, asyncio)
+  31. Memory Management and the GIL
+  32. Virtual Environments and pip
+  33. Testing, Debugging, Logging
+  34. Advanced Topics (metaclasses, descriptors, walrus, etc.)
+  35. Best Practices and PEP 8
+
+
+================================================================================
+1. INTRODUCTION AND RUNNING PYTHON
+================================================================================
+
+Python is a high-level, interpreted, dynamically typed, general-purpose
+programming language created by Guido van Rossum (first released 1991).
+
+Key characteristics:
+  - Readable syntax: indentation defines code blocks.
+  - Interpreted: code runs line by line through the interpreter (CPython
+    compiles source to bytecode, then runs it on a virtual machine).
+  - Dynamically typed: variable types are decided at runtime.
+  - Multi-paradigm: supports procedural, object-oriented, and functional
+    styles.
+  - "Batteries included": a large standard library.
+
+Ways to run Python:
+  1. Interactive shell (REPL):   python
+  2. Run a script file:          python myscript.py
+  3. Run a module:               python -m module_name
+  4. Notebooks (Jupyter) and IDEs (VS Code, PyCharm).
+
+The classic first program:
+
+    print("Hello, World!")
+    # output: Hello, World!
+
+
+================================================================================
+2. SYNTAX BASICS
+================================================================================
+
+2.1 COMMENTS
+    # A single-line comment.
+    x = 5  # inline comment
+
+    Multi-line text is usually written with a docstring (a string literal as
+    the first statement of a module, function, or class):
+
+    def add(a, b):
+        """Return the sum of a and b."""
+        return a + b
+
+2.2 INDENTATION
+    Python uses indentation (conventionally 4 spaces) instead of braces.
+    All lines in a block must be indented equally. Mixing tabs and spaces
+    causes an IndentationError.
+
+    if True:
+        print("inside the block")
+    print("outside the block")
+
+2.3 STATEMENTS AND LINE CONTINUATION
+    One statement per line is normal. To split a long statement:
+      - Use brackets (), [], {} (preferred), or
+      - Use a backslash \ at the end of the line.
+
+    total = (1 + 2 +
+             3 + 4)
+
+    Multiple statements on one line can be separated with ";" (discouraged).
+
+2.4 NAMING RULES
+    - Names may contain letters, digits, underscores; cannot start with a digit.
+    - Case-sensitive: age and Age are different.
+    - Cannot be a keyword.
+
+    Conventions (PEP 8):
+      variables, functions : snake_case          (user_name)
+      classes              : PascalCase          (UserAccount)
+      constants            : UPPER_SNAKE_CASE    (MAX_SIZE)
+      "private" by hint    : _leading_underscore (_internal)
+      name mangling        : __double_leading    (__secret)
+
+2.5 KEYWORDS (reserved words)
+    False None True and as assert async await break class continue def del
+    elif else except finally for from global if import in is lambda nonlocal
+    not or pass raise return try while with yield
+    (match, case, type are "soft" keywords: special only in certain contexts.)
+
+    View them all:  import keyword; print(keyword.kwlist)
+
+
+================================================================================
+3. VARIABLES AND DYNAMIC TYPING
+================================================================================
+
+A variable is a NAME that refers to an object in memory. Assignment binds the
+name to the object; it does not copy a value into a box.
+
+    x = 10          # x refers to an int object 10
+    x = "hello"     # now x refers to a str object (types can change)
+
+Multiple assignment:
+
+    a = b = c = 0           # all three refer to the same object
+    x, y, z = 1, 2, 3       # tuple unpacking
+    a, b = b, a             # swap without a temp variable
+
+Identity vs equality:
+    id(x)      -> unique identifier of the object
+    x == y     -> do the two objects have equal VALUES?
+    x is y     -> are they the SAME object?
+
+    a = [1, 2]
+    b = [1, 2]
+    a == b      # True  (equal values)
+    a is b      # False (two separate lists)
+
+Mutable vs immutable:
+    Immutable (cannot change in place): int, float, bool, str, tuple,
+                                        frozenset, bytes, None
+    Mutable   (can change in place):    list, dict, set, bytearray, most
+                                        user-defined objects
+
+    a = [1, 2]
+    b = a          # b points to the SAME list
+    b.append(3)
+    print(a)       # [1, 2, 3]  <- a changed too!
+
+    To make an independent copy:
+        b = a.copy()        # shallow copy
+        import copy
+        b = copy.deepcopy(a)  # deep copy (copies nested objects too)
+
+Constants: Python has none enforced. By convention, use UPPER_CASE names.
+
+Deleting a name:   del x
+
+
+================================================================================
+4. BASIC DATA TYPES
+================================================================================
+
+int      Whole numbers of unlimited size.
+             n = 42; big = 10**100; h = 0xFF (hex); b = 0b101 (binary)
+             o = 0o17 (octal); readable = 1_000_000
+
+float    64-bit floating-point numbers (IEEE 754).
+             pi = 3.14159; sci = 1.5e3 (=1500.0)
+             Caution: 0.1 + 0.2 == 0.30000000000000004
+             Use round(), math.isclose(), or decimal.Decimal for exactness.
+
+complex  Complex numbers.  z = 3 + 4j;  z.real, z.imag, abs(z) -> 5.0
+
+bool     True or False. A subclass of int (True == 1, False == 0).
+             Falsy values: False, None, 0, 0.0, 0j, "", [], (), {}, set(),
+                           range(0). Everything else is truthy.
+
+str      Immutable sequence of Unicode characters.  name = "Python"
+
+NoneType The single value None, meaning "no value".
+             Test with:  if x is None:
+
+bytes / bytearray   Sequences of raw bytes (immutable / mutable).
+             data = b"abc"
+
+Checking types:
+    type(5)                  # <class 'int'>
+    isinstance(5, int)       # True  (preferred; respects inheritance)
+    isinstance(5, (int, float))   # check several types at once
+
+
+================================================================================
+5. OPERATORS
+================================================================================
+
+ARITHMETIC
+    +  addition          5 + 2   -> 7
+    -  subtraction       5 - 2   -> 3
+    *  multiplication    5 * 2   -> 10
+    /  true division     5 / 2   -> 2.5   (always float)
+    // floor division    5 // 2  -> 2     (-5 // 2 -> -3, rounds DOWN)
+    %  modulus           5 % 2   -> 1
+    ** exponent          5 ** 2  -> 25
+    @  matrix multiply   (used by NumPy)
+
+COMPARISON  (return bool)
+    ==  !=  <  >  <=  >=
+    Chained: 1 < x < 10 means (1 < x) and (x < 10)
+
+LOGICAL
+    and, or, not
+    They short-circuit and return one of the operands:
+        0 or "default"   -> "default"
+        "a" and "b"      -> "b"
+
+ASSIGNMENT (augmented)
+    =  +=  -=  *=  /=  //=  %=  **=  &=  |=  ^=  >>=  <<=
+    x += 1 is the same as x = x + 1
+
+BITWISE (on integers)
+    &  AND    |  OR    ^  XOR    ~  NOT    <<  left shift    >>  right shift
+    5 & 3 -> 1;  5 | 3 -> 7;  5 ^ 3 -> 6;  1 << 3 -> 8
+
+MEMBERSHIP
+    in, not in     "a" in "cat"  -> True;   3 in [1, 2] -> False
+
+IDENTITY
+    is, is not     x is None
+
+TERNARY (conditional expression)
+    label = "adult" if age >= 18 else "minor"
+
+WALRUS (assignment expression, Python 3.8+)
+    if (n := len(data)) > 10:
+        print(f"too long: {n}")
+
+OPERATOR PRECEDENCE (high to low, simplified)
+    ()  **  unary(+x, -x, ~x)  * / // % @  + -  << >>  &  ^  |
+    comparisons/in/is  not  and  or  if-else  lambda
+    When unsure, add parentheses.
+
+
+================================================================================
+6. STRINGS IN DEPTH
+================================================================================
+
+Creating strings:
+    s1 = 'single'    s2 = "double"
+    s3 = """triple quotes
+    span several lines"""
+    raw = r"C:\new\table"      # raw string: backslashes are literal
+
+Indexing and slicing (zero-based; negative counts from the end):
+    s = "Python"
+    s[0]      # 'P'
+    s[-1]     # 'n'
+    s[1:4]    # 'yth'    (start inclusive, stop exclusive)
+    s[:2]     # 'Py'
+    s[2:]     # 'thon'
+    s[::2]    # 'Pto'    (step 2)
+    s[::-1]   # 'nohtyP' (reversed)
+
+Strings are immutable: s[0] = "J" raises TypeError. Build a new string.
+
+Common methods (all return NEW strings):
+    upper() lower() title() capitalize() swapcase()
+    strip() lstrip() rstrip()           remove whitespace (or given chars)
+    split(sep)                          -> list of parts
+    "-".join(["a", "b", "c"])           -> 'a-b-c'
+    replace(old, new)
+    find(sub)  index(sub)               position (find returns -1 if missing,
+                                        index raises ValueError)
+    count(sub)
+    startswith(x)  endswith(x)
+    isdigit() isalpha() isalnum() isspace()
+    zfill(5)   center(20, "*")   ljust()   rjust()
+
+Formatting:
+    name, price = "Tea", 12.5
+    f"{name} costs {price:.2f}"        # f-string (best): 'Tea costs 12.50'
+    "{} costs {}".format(name, price)  # str.format
+    "%s costs %.1f" % (name, price)    # old style
+
+    f-string format specs:
+        f"{255:x}"      -> 'ff'        hex
+        f"{3.14159:.2f}" -> '3.14'
+        f"{1234567:,}"  -> '1,234,567'
+        f"{7:03d}"      -> '007'
+        f"{'hi':>10}"   -> '        hi' (right-align width 10)
+        f"{x=}"         -> shows 'x=5' (debugging, Python 3.8+)
+
+Escape sequences:  \n newline  \t tab  \\ backslash  \' \"  \uXXXX unicode
+
+Encoding:
+    "é".encode("utf-8")      -> b'\xc3\xa9'
+    b'\xc3\xa9'.decode("utf-8") -> 'é'
+
+
+================================================================================
+7. INPUT AND OUTPUT
+================================================================================
+
+    name = input("Enter your name: ")   # always returns a str
+    age = int(input("Age: "))           # convert as needed
+
+    print("a", "b", "c")                # a b c
+    print("a", "b", sep="-")            # a-b
+    print("loading", end="...")         # no newline at the end
+    print("error", file=sys.stderr)     # write to the error stream
+    print("x", flush=True)              # force immediate output
+
+
+================================================================================
+8. TYPE CONVERSION
+================================================================================
+
+Implicit (automatic):  3 + 2.5 -> 5.5 (int promoted to float)
+
+Explicit (casting):
+    int("42")        -> 42        int(3.9) -> 3 (truncates)
+    float("3.5")     -> 3.5
+    str(100)         -> '100'
+    bool(0)          -> False
+    list("abc")      -> ['a', 'b', 'c']
+    tuple([1, 2])    -> (1, 2)
+    set([1, 1, 2])   -> {1, 2}
+    dict([("a", 1)]) -> {'a': 1}
+    int("abc")       -> ValueError
+
+
+================================================================================
+9. CONTROL FLOW
+================================================================================
+
+9.1 if / elif / else
+    score = 75
+    if score >= 90:
+        grade = "A"
+    elif score >= 70:
+        grade = "B"
+    else:
+        grade = "C"
+
+9.2 while loop (repeat while a condition is true)
+    n = 3
+    while n > 0:
+        print(n)
+        n -= 1
+
+9.3 for loop (iterate over any iterable)
+    for ch in "abc":
+        print(ch)
+
+    for i in range(5):          # 0,1,2,3,4
+    for i in range(2, 10, 3):   # 2,5,8  (start, stop, step)
+
+    for i, value in enumerate(["a", "b"], start=1):
+        print(i, value)         # 1 a / 2 b
+
+    for x, y in zip([1, 2], ["a", "b"]):
+        print(x, y)
+
+9.4 break, continue, pass
+    break      exit the loop immediately
+    continue   skip to the next iteration
+    pass       do nothing (placeholder for empty blocks)
+
+9.5 loop-else
+    The else block runs only if the loop finished WITHOUT hitting break.
+    for n in range(2, 10):
+        if n == 7:
+            print("found")
+            break
+    else:
+        print("not found")
+
+9.6 match / case (structural pattern matching, Python 3.10+)
+    def handle(command):
+        match command:
+            case "start":
+                return "Starting"
+            case "stop" | "quit":
+                return "Stopping"
+            case [x, y]:                    # matches a 2-item sequence
+                return f"pair {x},{y}"
+            case {"id": i}:                 # matches a dict with key "id"
+                return f"id {i}"
+            case int(n) if n > 0:           # type pattern with a guard
+                return "positive int"
+            case _:                         # wildcard (default)
+                return "unknown"
+
+
+================================================================================
+10. LISTS
+================================================================================
+
+An ordered, mutable, indexable collection that can hold mixed types.
+
+    nums = [3, 1, 2]
+    nums[0]            # 3
+    nums[-1]           # 2
+    nums[1:]           # [1, 2]
+
+Modifying:
+    nums.append(4)           add to end
+    nums.insert(1, 9)        insert at index
+    nums.extend([5, 6])      add many
+    nums.remove(9)           remove first occurrence of the value
+    nums.pop()               remove and return last item (pop(i) for index i)
+    del nums[0]              delete by index/slice
+    nums.clear()             empty the list
+
+Searching and ordering:
+    nums.index(2)    position of first match
+    nums.count(2)    how many times
+    nums.sort()      sort IN PLACE (returns None)
+    sorted(nums)     returns a NEW sorted list
+    nums.sort(key=len, reverse=True)   custom sort key
+    nums.reverse()   reverse in place
+
+Useful built-ins:  len, sum, min, max, any, all, sorted, reversed
+
+Copying pitfall:
+    a = [[0] * 3] * 3      # BAD: three references to the same inner list
+    a = [[0] * 3 for _ in range(3)]   # GOOD: independent rows
+
+Time complexity (typical): index O(1), append O(1) amortized, insert/remove in
+the middle O(n), membership test (x in list) O(n).
+
+
+================================================================================
+11. TUPLES (AND UNPACKING)
+================================================================================
+
+An ordered, IMMUTABLE collection. Used for fixed groups of values, dictionary
+keys, and function return values.
+
+    point = (3, 4)
+    single = (5,)          # the comma makes it a tuple; (5) is just 5
+    empty = ()
+    point[0]               # 3
+    point[0] = 9           # TypeError (immutable)
+
+Unpacking (assigns tuple items to variables by POSITION):
+    x, y = point           # x=3, y=4
+    a, *rest = (1, 2, 3, 4)       # a=1, rest=[2, 3, 4]
+    first, *mid, last = [1, 2, 3, 4, 5]
+    _, y = point           # ignore one value with _
+
+Unpacking in loops (the same idea as "for message, metadata in stream"):
+    pairs = [("Ravi", 25), ("Anu", 30)]
+    for name, age in pairs:
+        print(name, age)
+
+Returning several values from a function actually returns one tuple:
+    def min_max(items):
+        return min(items), max(items)
+    lo, hi = min_max([4, 1, 9])
+
+namedtuple gives fields names:
+    from collections import namedtuple
+    Point = namedtuple("Point", ["x", "y"])
+    p = Point(3, 4)
+    p.x, p.y, p[0]
+
+
+================================================================================
+12. SETS
+================================================================================
+
+An unordered collection of UNIQUE, hashable items. Very fast membership tests
+(average O(1)).
+
+    s = {1, 2, 3, 3}       # {1, 2, 3}
+    empty = set()          # NOT {} (that is an empty dict)
+
+    s.add(4)   s.remove(2) (KeyError if missing)   s.discard(2) (no error)
+    s.pop()    s.clear()
+
+Set algebra:
+    a = {1, 2, 3};  b = {3, 4}
+    a | b      union          {1, 2, 3, 4}
+    a & b      intersection   {3}
+    a - b      difference     {1, 2}
+    a ^ b      symmetric diff {1, 2, 4}
+    a <= b     subset test      a.isdisjoint(b)
+
+frozenset is an immutable set (can be a dict key or set member).
+
+Common use: remove duplicates -> list(set(items)) (order is not preserved;
+use dict.fromkeys(items) to keep order).
+
+
+================================================================================
+13. DICTIONARIES
+================================================================================
+
+A mapping of unique, hashable KEYS to values. Insertion order is preserved
+(Python 3.7+). Lookup by key is O(1) on average.
+
+    user = {"name": "Ravi", "age": 25}
+    user["name"]               # 'Ravi'
+    user["email"]              # KeyError
+    user.get("email")          # None (no error)
+    user.get("email", "n/a")   # default value
+    user["age"] = 26           # update
+    user["city"] = "Chennai"   # add
+    del user["city"]
+    user.pop("age")            # remove and return
+
+Iterating:
+    for k in user: ...                 # keys
+    for v in user.values(): ...
+    for k, v in user.items(): ...      # tuple unpacking again
+
+Useful methods:
+    keys() values() items() update(other) setdefault(k, default)
+    "name" in user      # membership checks KEYS
+
+Merging (3.9+):
+    merged = d1 | d2          # right side wins on conflicts
+    d1 |= d2
+    {**d1, **d2}              # works in older versions too
+
+Specialized dictionaries (collections module):
+    defaultdict(list)   missing keys get a default value automatically
+    Counter("banana")   counts items -> Counter({'a': 3, 'n': 2, 'b': 1})
+    OrderedDict         ordered dict with extra methods
+    ChainMap            view over several dicts
+
+
+================================================================================
+14. COMPREHENSIONS
+================================================================================
+
+Concise syntax to build collections.
+
+    squares = [x**2 for x in range(5)]                 # [0, 1, 4, 9, 16]
+    evens   = [x for x in range(10) if x % 2 == 0]
+    labels  = ["even" if x % 2 == 0 else "odd" for x in range(3)]
+    pairs   = [(x, y) for x in range(2) for y in range(2)]   # nested loops
+
+    set comp:   {x % 3 for x in range(10)}
+    dict comp:  {n: n**2 for n in range(4)}     # {0: 0, 1: 1, 2: 4, 3: 9}
+    generator expression (lazy, memory-friendly):
+                sum(x**2 for x in range(1000000))
+
+Use them when they stay readable; switch to a normal loop for complex logic.
+
+
+================================================================================
+15. FUNCTIONS
+================================================================================
+
+A function is a reusable block of code defined with def.
+
+    def greet(name):
+        """Return a greeting."""
+        return f"Hello, {name}"
+
+    greet("Ravi")      # 'Hello, Ravi'
+
+A function without return (or with a bare return) gives back None.
+
+PARAMETER TYPES
+    Positional:      def f(a, b)           f(1, 2)
+    Keyword:         f(b=2, a=1)           order does not matter
+    Default values:  def f(a, b=10)        f(1) -> b is 10
+    *args:           def f(*args)          extra positional args as a TUPLE
+    **kwargs:        def f(**kwargs)       extra keyword args as a DICT
+    Keyword-only:    def f(a, *, b)        b MUST be passed by name
+    Positional-only: def f(a, /, b)        a MUST be passed by position
+
+    def show(*args, **kwargs):
+        print(args, kwargs)
+    show(1, 2, x=3)     # (1, 2) {'x': 3}
+
+Unpacking when CALLING:
+    nums = [1, 2, 3]
+    opts = {"sep": "-"}
+    print(*nums, **opts)       # 1-2-3
+
+DEFAULT ARGUMENT PITFALL
+    Defaults are evaluated ONCE, when the function is defined.
+    def add(item, bucket=[]):      # BAD: the same list is reused every call
+        bucket.append(item); return bucket
+    def add(item, bucket=None):    # GOOD
+        if bucket is None:
+            bucket = []
+        bucket.append(item); return bucket
+
+ARGUMENT PASSING
+    Python passes "object references" (call by assignment). A function that
+    mutates a mutable argument changes the caller's object; rebinding the
+    parameter name does not.
+
+RECURSION
+    A function calling itself. Needs a base case. Default depth limit is about
+    1000 (sys.getrecursionlimit()).
+    def fact(n):
+        return 1 if n <= 1 else n * fact(n - 1)
+
+FUNCTIONS ARE FIRST-CLASS OBJECTS
+    They can be assigned to variables, passed as arguments, returned from other
+    functions, and stored in data structures.
+    def apply(fn, value):
+        return fn(value)
+    apply(len, "hello")   # 5
+
+DOCSTRINGS AND ANNOTATIONS
+    help(func) or func.__doc__ shows the docstring.
+
+
+================================================================================
+16. SCOPE AND CLOSURES
+================================================================================
+
+LEGB rule: Python looks up names in this order:
+    L - Local (inside the current function)
+    E - Enclosing (outer functions)
+    G - Global (module level)
+    B - Built-in (print, len, ...)
+
+    x = "global"
+    def f():
+        x = "local"        # new local variable, global x is untouched
+    
+    def g():
+        global x           # refer to the module-level x
+        x = "changed"
+
+    def outer():
+        count = 0
+        def inner():
+            nonlocal count  # refer to the enclosing variable
+            count += 1
+            return count
+        return inner
+
+Closure: an inner function that remembers variables from its enclosing scope
+even after the outer function has returned.
+    def make_multiplier(n):
+        def multiply(x):
+            return x * n
+        return multiply
+    double = make_multiplier(2)
+    double(5)     # 10
+
+
+================================================================================
+17. LAMBDA, MAP, FILTER, REDUCE, ZIP, ENUMERATE
+================================================================================
+
+LAMBDA: small anonymous function limited to a single expression.
+    square = lambda x: x * x
+    sorted(words, key=lambda w: len(w))
+
+map(func, iterable)        apply func to each item (returns a lazy iterator)
+    list(map(str.upper, ["a", "b"]))        # ['A', 'B']
+
+filter(func, iterable)     keep items where func returns truthy
+    list(filter(lambda x: x > 0, [-1, 2, 3]))   # [2, 3]
+
+functools.reduce(func, iterable, initial)    fold into a single value
+    from functools import reduce
+    reduce(lambda a, b: a + b, [1, 2, 3, 4])    # 10
+
+zip(a, b)                  pair items from several iterables (stops at shortest)
+enumerate(iterable, start) yields (index, item)
+any(iterable) / all(iterable)   True if any / all items are truthy
+sorted, reversed, min, max, sum, abs, round, divmod, pow
+
+List comprehensions are usually preferred over map/filter for readability.
+
+
+================================================================================
+18. ITERATORS AND GENERATORS
+================================================================================
+
+ITERABLE: an object you can loop over (list, str, dict, file...). It has
+          __iter__() that returns an iterator.
+ITERATOR: an object with __next__() that returns the next item and raises
+          StopIteration when done.
+
+    it = iter([10, 20])
+    next(it)       # 10
+    next(it)       # 20
+    next(it)       # StopIteration
+
+A for loop does exactly this behind the scenes.
+
+Custom iterator:
+    class Countdown:
+        def __init__(self, start):
+            self.n = start
+        def __iter__(self):
+            return self
+        def __next__(self):
+            if self.n <= 0:
+                raise StopIteration
+            self.n -= 1
+            return self.n + 1
+
+GENERATOR FUNCTIONS use yield. They produce values lazily, one at a time, and
+remember their state between calls. This saves memory for large or infinite
+sequences.
+
+    def countdown(n):
+        while n > 0:
+            yield n
+            n -= 1
+
+    for x in countdown(3):
+        print(x)       # 3 2 1
+
+    Generator expression:  (x * x for x in range(10))
+
+    yield from other_iterable     delegate to another iterator
+    gen.send(value)               send a value into a generator
+
+The streaming example from LangGraph (graph.stream) returns a generator for the
+same reason: results are produced as they become ready.
+
+itertools module offers building blocks: count, cycle, chain, islice, product,
+permutations, combinations, groupby, accumulate, zip_longest.
+
+
+================================================================================
+19. DECORATORS
+================================================================================
+
+A decorator is a function that takes a function and returns a new function,
+adding behavior without changing the original code.
+
+    import functools, time
+
+    def timer(func):
+        @functools.wraps(func)          # keeps original name and docstring
+        def wrapper(*args, **kwargs):
+            start = time.time()
+            result = func(*args, **kwargs)
+            print(f"{func.__name__} took {time.time() - start:.4f}s")
+            return result
+        return wrapper
+
+    @timer                 # same as: compute = timer(compute)
+    def compute():
+        return sum(range(1_000_000))
+
+Decorator with arguments (one more level of nesting):
+    def repeat(times):
+        def decorator(func):
+            def wrapper(*args, **kwargs):
+                for _ in range(times):
+                    result = func(*args, **kwargs)
+                return result
+            return wrapper
+        return decorator
+
+    @repeat(3)
+    def hello(): print("hi")
+
+Built-in decorators: @staticmethod, @classmethod, @property,
+@functools.lru_cache (memoization), @functools.cache, @dataclass,
+@functools.singledispatch, @abstractmethod.
+
+
+================================================================================
+20. MODULES AND PACKAGES
+================================================================================
+
+MODULE: a single .py file whose names you can import.
+PACKAGE: a directory of modules (traditionally with an __init__.py file).
+
+    import math
+    from math import sqrt, pi
+    from math import sqrt as square_root
+    import numpy as np
+    from package.sub import module
+
+    from module import *       # imports everything: avoid it
+
+Create your own: save helpers.py, then in another file: import helpers.
+
+The __name__ guard runs code only when the file is executed directly:
+    if __name__ == "__main__":
+        main()
+
+Where Python looks for modules: the current directory, PYTHONPATH, then
+installed site-packages (see sys.path).
+
+Relative imports inside packages:  from . import sibling;  from ..pkg import x
+
+
+================================================================================
+21. FILE HANDLING
+================================================================================
+
+Always use a with statement so the file closes automatically.
+
+    with open("data.txt", "r", encoding="utf-8") as f:
+        text = f.read()            # whole file as a string
+        # f.readline()  one line;   f.readlines()  list of lines
+    for line in open("data.txt"):   # memory-friendly line-by-line loop
+        print(line.strip())
+
+Modes:
+    "r" read (default)   "w" write (overwrites)   "a" append
+    "x" create (error if exists)   "b" binary (e.g. "rb")   "+" read and write
+
+    with open("out.txt", "w", encoding="utf-8") as f:
+        f.write("Hello\n")
+        f.writelines(["a\n", "b\n"])
+
+pathlib (modern path handling):
+    from pathlib import Path
+    p = Path("folder") / "file.txt"
+    p.exists(); p.read_text(); p.write_text("hi"); p.suffix; p.parent
+    list(Path(".").glob("*.py"))
+
+Other formats:
+    json:   import json; json.dump(obj, f); json.load(f); json.dumps / loads
+    csv:    import csv; csv.reader(f); csv.DictReader(f); csv.writer(f)
+    pickle: serialize Python objects (never unpickle untrusted data!)
+
+os / shutil: os.listdir, os.makedirs, os.remove, os.environ, shutil.copy,
+shutil.rmtree
+
+
+================================================================================
+22. EXCEPTION HANDLING
+================================================================================
+
+Exceptions are runtime errors that can be caught and handled.
+
+    try:
+        value = int(input("Number: "))
+        result = 10 / value
+    except ValueError:
+        print("Not a number")
+    except ZeroDivisionError as e:
+        print("Cannot divide by zero:", e)
+    except (KeyError, IndexError):
+        print("Lookup problem")
+    except Exception as e:             # catch-all (use sparingly)
+        print("Unexpected:", e)
+    else:
+        print("Runs only if NO exception occurred")
+    finally:
+        print("Always runs (cleanup)")
+
+Raising exceptions:
+    raise ValueError("age must be positive")
+    raise                      # re-raise the current exception
+    raise NewError("msg") from original_error      # exception chaining
+
+Custom exceptions:
+    class InsufficientFunds(Exception):
+        def __init__(self, balance, amount):
+            super().__init__(f"Need {amount}, have {balance}")
+
+Common built-in exceptions:
+    ValueError, TypeError, KeyError, IndexError, AttributeError, NameError,
+    ZeroDivisionError, FileNotFoundError, ImportError, StopIteration,
+    RuntimeError, RecursionError, OSError, KeyboardInterrupt, AssertionError
+
+Exception groups (3.11+): ExceptionGroup and "except*" handle several errors
+raised together (used mainly with concurrency).
+
+assert condition, "message"     # debugging check; raises AssertionError
+
+Principle (EAFP): "Easier to Ask Forgiveness than Permission": try the
+operation and handle failure, instead of checking everything first.
+
+
+================================================================================
+23. OBJECT-ORIENTED PROGRAMMING
+================================================================================
+
+CLASS: a blueprint.  OBJECT (instance): something built from that blueprint.
+
+    class Dog:
+        species = "Canis familiaris"        # class attribute (shared)
+
+        def __init__(self, name, age):      # constructor / initializer
+            self.name = name                # instance attributes
+            self.age = age
+
+        def bark(self):                     # instance method
+            return f"{self.name} says woof"
+
+        def __str__(self):                  # readable string (print)
+            return f"Dog({self.name})"
+
+        def __repr__(self):                 # developer string (debugging)
+            return f"Dog(name={self.name!r}, age={self.age})"
+
+    d = Dog("Rex", 3)
+    d.bark()
+
+self refers to the current instance and is passed automatically.
+
+THE FOUR PILLARS
+  1. Encapsulation: bundle data with the methods that use it, and control
+     access. Python uses conventions: _protected, __private (name mangled to
+     _ClassName__private), and properties.
+  2. Abstraction: expose a simple interface, hide the details.
+  3. Inheritance: a child class reuses and extends a parent class.
+  4. Polymorphism: different classes provide the same method name and can be
+     used interchangeably (duck typing: "if it quacks like a duck...").
+
+INHERITANCE
+    class Animal:
+        def __init__(self, name):
+            self.name = name
+        def speak(self):
+            raise NotImplementedError
+
+    class Cat(Animal):
+        def __init__(self, name, indoor):
+            super().__init__(name)          # call the parent's __init__
+            self.indoor = indoor
+        def speak(self):                    # method overriding
+            return "meow"
+
+    isinstance(c, Animal)    issubclass(Cat, Animal)
+
+    Multiple inheritance: class C(A, B). Method lookup follows the MRO (Method
+    Resolution Order, C3 linearization): see C.__mro__.
+
+METHOD TYPES
+    class Circle:
+        def area(self): ...             instance method (gets self)
+        @classmethod
+        def from_diameter(cls, d):      gets the class (alternative constructor)
+            return cls(d / 2)
+        @staticmethod
+        def is_valid(r):                gets nothing; a utility in the namespace
+            return r > 0
+
+PROPERTIES (controlled attribute access)
+    class Temperature:
+        def __init__(self, celsius):
+            self._celsius = celsius
+        @property
+        def celsius(self):
+            return self._celsius
+        @celsius.setter
+        def celsius(self, value):
+            if value < -273.15:
+                raise ValueError("below absolute zero")
+            self._celsius = value
+        @property
+        def fahrenheit(self):           # computed, read-only
+            return self._celsius * 9 / 5 + 32
+
+    t = Temperature(25); t.celsius = 30; t.fahrenheit
+
+COMPOSITION: build objects out of other objects ("has-a") instead of deep
+inheritance ("is-a"). Often more flexible.
+
+__slots__ = ("x", "y") restricts attributes and saves memory.
+
+
+================================================================================
+24. SPECIAL (DUNDER) METHODS
+================================================================================
+
+Methods with double underscores let your classes work with Python syntax.
+
+    __init__(self, ...)       construct
+    __new__(cls, ...)         create the instance (before __init__)
+    __del__(self)             finalizer (unreliable; avoid)
+    __str__, __repr__         string forms
+    __len__                   len(obj)
+    __getitem__, __setitem__, __delitem__     obj[key]
+    __contains__              item in obj
+    __iter__, __next__        iteration
+    __call__                  obj(...) makes instances callable
+    __eq__, __lt__, __le__, __gt__, __ge__, __ne__    comparisons
+    __hash__                  needed for dict keys / set members
+    __add__, __sub__, __mul__, __truediv__ ...   arithmetic operators
+    __radd__, __iadd__        reflected / in-place versions
+    __bool__                  truth value
+    __enter__, __exit__       context managers (with)
+    __getattr__, __setattr__, __getattribute__   attribute access hooks
+    __class_getitem__         Class[int] generics
+
+    class Vector:
+        def __init__(self, x, y):
+            self.x, self.y = x, y
+        def __add__(self, other):
+            return Vector(self.x + other.x, self.y + other.y)
+        def __repr__(self):
+            return f"Vector({self.x}, {self.y})"
+        def __eq__(self, other):
+            return (self.x, self.y) == (other.x, other.y)
+        def __hash__(self):
+            return hash((self.x, self.y))
+
+    Vector(1, 2) + Vector(3, 4)    # Vector(4, 6)
+
+
+================================================================================
+25. DATACLASSES, ENUMS, ABSTRACT CLASSES
+================================================================================
+
+DATACLASS: auto-generates __init__, __repr__, __eq__ (and more).
+    from dataclasses import dataclass, field
+
+    @dataclass
+    class Product:
+        name: str
+        price: float
+        tags: list = field(default_factory=list)   # mutable default
+
+    @dataclass(frozen=True)   # immutable and hashable
+    @dataclass(order=True)    # adds comparison methods
+
+ENUM: a set of named constants.
+    from enum import Enum, auto
+    class Color(Enum):
+        RED = 1
+        GREEN = 2
+        BLUE = auto()
+    Color.RED.name    Color.RED.value    Color(2)    for c in Color: ...
+
+ABSTRACT CLASS: cannot be instantiated; forces subclasses to implement methods.
+    from abc import ABC, abstractmethod
+    class Shape(ABC):
+        @abstractmethod
+        def area(self): ...
+    class Square(Shape):
+        def __init__(self, s): self.s = s
+        def area(self): return self.s ** 2
+
+PROTOCOL (typing.Protocol): structural typing; any class with the right
+methods fits, with no inheritance needed.
+
+
+================================================================================
+26. CONTEXT MANAGERS
+================================================================================
+
+Objects used with "with" that guarantee setup and cleanup.
+
+    class Timer:
+        def __enter__(self):
+            import time; self.start = time.time(); return self
+        def __exit__(self, exc_type, exc, tb):
+            import time; print(time.time() - self.start)
+            return False            # True would suppress the exception
+
+    with Timer():
+        do_work()
+
+Simpler with contextlib:
+    from contextlib import contextmanager
+    @contextmanager
+    def cd(path):
+        import os
+        old = os.getcwd(); os.chdir(path)
+        try:
+            yield
+        finally:
+            os.chdir(old)
+
+Others: contextlib.suppress(Exception), closing, ExitStack; with several items:
+    with open("a") as f1, open("b") as f2: ...
+
+
+================================================================================
+27. TYPE HINTS
+================================================================================
+
+Optional annotations that document types. Python does NOT enforce them at
+runtime; tools like mypy and pyright check them.
+
+    def greet(name: str, times: int = 1) -> str:
+        return (f"Hi {name}! " * times).strip()
+
+    from typing import Optional, Union, Callable, Any, TypeVar, Generic
+
+    age: int = 30
+    names: list[str] = []                   # built-in generics (3.9+)
+    mapping: dict[str, int] = {}
+    maybe: str | None = None                # union syntax (3.10+)
+    callback: Callable[[int, int], int]
+
+    T = TypeVar("T")
+    def first(items: list[T]) -> T:
+        return items[0]
+
+Others: Literal, Final, TypedDict, NamedTuple, Protocol, Annotated,
+ClassVar, Self, TypeAlias.
+
+
+================================================================================
+28. REGULAR EXPRESSIONS
+================================================================================
+
+Pattern matching in text using the re module.
+
+    import re
+    text = "Call 98765-43210 or 91234-56789"
+
+    re.search(r"\d{5}-\d{5}", text)      first match (match object) or None
+    re.match(r"Call", text)              match only at the START
+    re.fullmatch(pattern, s)             must match the whole string
+    re.findall(r"\d{5}-\d{5}", text)     list of all matches
+    re.finditer(...)                     iterator of match objects
+    re.sub(r"\d", "#", text)             replace
+    re.split(r"[,;]", "a,b;c")           split
+    pat = re.compile(r"(\w+)@(\w+)\.com")   reuse a compiled pattern
+    m = pat.search("ravi@mail.com"); m.group(0), m.group(1), m.groups()
+
+Syntax cheat sheet:
+    .  any char      \d digit    \w word char    \s whitespace
+    \D \W \S         the negations
+    ^  start         $ end       \b word boundary
+    *  0 or more     + 1 or more   ? 0 or 1   {n}  {n,m}
+    [abc] set        [^abc] not in set    (a|b) alternation
+    (...) group      (?P<name>...) named group      (?:...) non-capturing
+    *? +? lazy (non-greedy) quantifiers
+    Flags: re.IGNORECASE, re.MULTILINE, re.DOTALL, re.VERBOSE
+
+
+================================================================================
+29. STANDARD LIBRARY HIGHLIGHTS
+================================================================================
+
+math         sqrt, ceil, floor, pi, e, log, sin, factorial, gcd, isclose
+random       random(), randint(a,b), choice(seq), shuffle(list), sample, seed
+statistics   mean, median, mode, stdev
+decimal      exact decimal arithmetic;   fractions: exact rational numbers
+datetime     date, time, datetime, timedelta; strftime / strptime for formatting
+time         time(), sleep(), perf_counter()
+zoneinfo     time zones
+os, sys      operating system and interpreter interaction (sys.argv, sys.exit)
+pathlib      object-oriented file paths
+shutil       high-level file operations
+glob         filename pattern matching
+json, csv    data formats;  sqlite3: built-in SQL database
+collections  Counter, defaultdict, deque, namedtuple, OrderedDict, ChainMap
+itertools    iterator building blocks
+functools    lru_cache, partial, reduce, wraps, singledispatch
+operator     itemgetter, attrgetter (fast sort keys)
+heapq        priority queues;   bisect: sorted-list insertion/search
+copy         copy and deepcopy
+re           regular expressions
+argparse     command-line argument parsing
+logging      structured logging
+unittest     testing framework
+subprocess   run external programs
+threading, multiprocessing, concurrent.futures, asyncio    concurrency
+urllib, http, socket    networking basics
+hashlib      hashing (sha256);  secrets: secure random values;  uuid
+typing, dataclasses, enum, abc    structure and typing
+pprint       pretty-printing;   textwrap, string utilities
+tempfile, zipfile, tarfile, gzip    files and archives
+
+
+================================================================================
+30. CONCURRENCY
+================================================================================
+
+Choose by workload:
+    I/O-bound  (network, disk, waiting)    -> threads or asyncio
+    CPU-bound  (heavy computation)         -> multiprocessing
+
+30.1 THREADING (concurrent, shares memory; limited by the GIL for CPU work)
+    import threading
+    def work(n): print("working", n)
+    t = threading.Thread(target=work, args=(1,))
+    t.start(); t.join()
+    Use threading.Lock to protect shared data from race conditions.
+
+30.2 MULTIPROCESSING (separate processes, true parallelism)
+    from multiprocessing import Pool
+    with Pool(4) as pool:
+        results = pool.map(square, range(10))
+
+30.3 concurrent.futures (simple high-level API)
+    from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
+    with ThreadPoolExecutor(max_workers=5) as ex:
+        results = list(ex.map(fetch, urls))
+
+30.4 ASYNCIO (single thread, cooperative multitasking with async/await)
+    import asyncio
+    async def fetch(n):
+        await asyncio.sleep(1)       # yields control while waiting
+        return n * 2
+
+    async def main():
+        results = await asyncio.gather(fetch(1), fetch(2), fetch(3))
+        print(results)               # takes about 1s total, not 3s
+
+    asyncio.run(main())
+
+    Key terms: coroutine (async def), await, event loop, Task, gather,
+    async for, async with, async generators.
+    Modern LangGraph code often uses these: graph.ainvoke() and graph.astream().
+
+
+================================================================================
+31. MEMORY MANAGEMENT AND THE GIL
+================================================================================
+
+- Everything is an object, stored on a private heap managed by Python.
+- Reference counting: each object tracks how many names refer to it. When the
+  count reaches zero, memory is freed immediately. sys.getrefcount(obj)
+- Garbage collector (gc module): detects and frees reference cycles
+  (objects referring to each other) that reference counting alone cannot.
+- Small integers (-5..256) and some strings are cached/interned, which is why
+  "is" can give surprising results. Use == for value comparison.
+- Weak references (weakref) refer to an object without keeping it alive.
+- GIL (Global Interpreter Lock): in standard CPython, only one thread runs
+  Python bytecode at a time. Threads help I/O-bound code but not CPU-bound
+  code; use multiprocessing for the latter. (Python 3.13+ offers an optional
+  free-threaded build.)
+
+
+================================================================================
+32. VIRTUAL ENVIRONMENTS AND PIP
+================================================================================
+
+A virtual environment isolates a project's packages from other projects.
+
+    python -m venv .venv
+    source .venv/bin/activate        (Linux/macOS)
+    .venv\Scripts\activate           (Windows)
+    deactivate
+
+pip (package installer):
+    pip install requests
+    pip install requests==2.31.0
+    pip install -r requirements.txt
+    pip freeze > requirements.txt
+    pip list;  pip show pkg;  pip uninstall pkg;  pip install --upgrade pkg
+
+Modern tools: pyproject.toml (project metadata), uv, poetry, pipx, conda.
+
+
+================================================================================
+33. TESTING, DEBUGGING, LOGGING
+================================================================================
+
+TESTING
+    unittest (built in):
+        import unittest
+        class TestAdd(unittest.TestCase):
+            def test_add(self):
+                self.assertEqual(add(2, 3), 5)
+        if __name__ == "__main__": unittest.main()
+
+    pytest (popular third party): plain functions and assert statements.
+        def test_add():
+            assert add(2, 3) == 5
+        Fixtures, parametrization: @pytest.mark.parametrize("a,b,r", [...])
+    doctest: tests embedded in docstrings.
+    unittest.mock: replace dependencies with fakes during tests.
+
+DEBUGGING
+    print() debugging; breakpoint() opens pdb; python -m pdb script.py
+    pdb commands: n (next), s (step in), c (continue), l (list), p expr, q
+    Read tracebacks from the BOTTOM: the last line is the error, above it is the
+    call chain.
+
+LOGGING
+    import logging
+    logging.basicConfig(level=logging.INFO,
+                        format="%(asctime)s %(levelname)s %(message)s")
+    log = logging.getLogger(__name__)
+    log.debug("detail"); log.info("started"); log.warning("careful")
+    log.error("failed"); log.exception("with traceback"); log.critical("bad")
+
+PROFILING: cProfile, timeit (micro-benchmarks), tracemalloc (memory).
+
+
+================================================================================
+34. ADVANCED TOPICS
+================================================================================
+
+34.1 *args / **kwargs forwarding, partial application
+        from functools import partial
+        power_of_two = partial(pow, 2)
+
+34.2 Memoization
+        from functools import lru_cache
+        @lru_cache(maxsize=None)
+        def fib(n): return n if n < 2 else fib(n-1) + fib(n-2)
+
+34.3 Descriptors: objects defining __get__/__set__/__delete__. They power
+     properties, methods, and classmethods.
+
+34.4 Metaclasses: classes whose instances are classes. type is the default
+     metaclass. Used for frameworks (ORMs, validation).
+        class Meta(type):
+            def __new__(mcs, name, bases, ns):
+                return super().__new__(mcs, name, bases, ns)
+        class A(metaclass=Meta): ...
+     Often __init_subclass__ or class decorators are simpler.
+
+34.5 Class decorators and __init_subclass__ hooks.
+
+34.6 Introspection and reflection:
+        dir(obj), vars(obj), getattr/setattr/hasattr, type(obj), callable(),
+        inspect module, obj.__dict__, obj.__class__
+
+34.7 Dynamic execution: eval(), exec(), compile(). Dangerous with untrusted
+     input; avoid.
+
+34.8 Structural pattern matching with classes:
+        match point:
+            case Point(x=0, y=0): ...
+
+34.9 Walrus operator, positional-only parameters, f-string "=" specifier
+     (modern syntax listed earlier).
+
+34.10 Generators as coroutines, async generators, async context managers.
+
+34.11 Slots, weakref, and memory-efficient data structures (array module,
+      memoryview).
+
+34.12 C extensions and interop: ctypes, cffi, Cython; NumPy for fast arrays.
+
+34.13 Packaging and distribution: pyproject.toml, wheels, publishing to PyPI
+      with build and twine.
+
+
+================================================================================
+35. BEST PRACTICES AND PEP 8
+================================================================================
+
+STYLE (PEP 8)
+  - 4 spaces per indent level; lines up to about 79-88 characters.
+  - snake_case for functions/variables, PascalCase for classes.
+  - Two blank lines around top-level functions and classes.
+  - Imports at the top, grouped: standard library, third party, local.
+  - Spaces around operators; none inside brackets.
+  - Tools: black / ruff (formatting), ruff / flake8 / pylint (linting),
+    mypy / pyright (types), isort (import order).
+
+PYTHONIC HABITS (PEP 20, "The Zen of Python": run: import this)
+  - Prefer readability: "Readability counts."
+  - Use enumerate() instead of range(len(x)).
+  - Use "with" for resources.
+  - Use dict.get(), setdefault, defaultdict, Counter.
+  - Use comprehensions and generators when they stay clear.
+  - Use "is None", never "== None".
+  - Do not use mutable default arguments.
+  - Do not catch bare "except:"; catch specific exceptions.
+  - Use f-strings for formatting; pathlib for paths.
+  - Write docstrings; add type hints to public functions.
+  - Keep functions small and focused; avoid global state.
+  - Write tests; log instead of printing in real applications.
+  - Never run eval()/pickle on untrusted data; keep secrets out of source code.
+
+LEARNING PATH
+  1. Basics: variables, types, control flow, functions
+  2. Data structures: list, tuple, set, dict, comprehensions
+  3. Files, exceptions, modules
+  4. OOP and dunder methods
+  5. Iterators, generators, decorators, context managers
+  6. Standard library, testing, virtual environments
+  7. Concurrency and async
+  8. Specialize: web (Django, FastAPI), data (NumPy, pandas), AI/ML
+     (PyTorch, LangChain, LangGraph), automation, DevOps
+
+================================================================================
+                                END OF GUIDE
+================================================================================
